@@ -6,5 +6,12 @@
   "assets": {
     "directory": "./public",
     "binding": "ASSETS"
-  }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "karan-editz-db",
+      "database_id": "19f425d7-b7d9-41e2-a757-4385b6ccbfa9"
+    }
+  ]
 }
