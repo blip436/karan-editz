@@ -1,0 +1,415 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="Karan Editz - Creative video editing, cinematic visuals and digital artwork.">
+
+<meta name="theme-color" content="#080812">
+
+<title>Karan Editz | Creative Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #080812;
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    background: #702cff;
+    filter: blur(150px);
+    opacity: 0.16;
+    top: 20%;
+    left: -150px;
+    z-index: -1;
+}
+
+/* NAVBAR */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(12,12,26,0.92);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #292044;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #ad8aff;
+    letter-spacing: 1px;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    margin-left: 20px;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #ad8aff;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.tag {
+    color: #bb9bff;
+    border: 1px solid #6f42bd;
+    padding: 9px 18px;
+    border-radius: 30px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 8vw, 75px);
+    font-weight: 900;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #a77aff;
+    text-shadow: 0 0 30px #753bff;
+}
+
+.hero p {
+    color: #b9b8c9;
+    line-height: 1.8;
+    font-size: 17px;
+    max-width: 550px;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 15px 30px;
+    border-radius: 9px;
+    background: linear-gradient(120deg,#7136ec,#a66aff);
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .3s;
+    box-shadow: 0 0 25px #7839c955;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 35px #7839c9;
+}
+
+/* SECTIONS */
+
+section {
+    padding: 85px 8%;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 34px;
+    margin-bottom: 15px;
+}
+
+.section-title span {
+    color: #a77aff;
+}
+
+.subtitle {
+    color: #aaa9bb;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+/* SERVICES */
+
+.services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+    gap: 20px;
+}
+
+.service-card {
+    background: #141426;
+    border: 1px solid #30254c;
+    padding: 30px 20px;
+    border-radius: 15px;
+    transition: .3s;
+}
+
+.service-card:hover {
+    transform: translateY(-7px);
+    border-color: #a77aff;
+}
+
+.service-card h3 {
+    color: #c3a5ff;
+    margin-bottom: 12px;
+}
+
+.service-card p {
+    color: #aaa9bb;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+/* PORTFOLIO */
+
+.projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 20px;
+}
+
+.project {
+    background: #171729;
+    padding: 35px 15px;
+    border: 1px solid #35244f;
+    border-radius: 13px;
+}
+
+.project h3 {
+    color: #c1a0ff;
+    margin-bottom: 10px;
+}
+
+.project p {
+    color: #aaa9bb;
+    font-size: 14px;
+}
+
+/* ABOUT */
+
+.about-box {
+    max-width: 750px;
+    margin: auto;
+    background: #141426;
+    border: 1px solid #34234d;
+    padding: 35px;
+    border-radius: 16px;
+    color: #c5c4d2;
+    line-height: 1.9;
+}
+
+/* CONTACT */
+
+.contact-box {
+    max-width: 600px;
+    margin: auto;
+}
+
+.contact-box p {
+    color: #b9b8c9;
+    line-height: 1.8;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    background: #111122;
+    color: #aaa;
+    font-size: 13px;
+}
+
+footer span {
+    color: #ad8aff;
+}
+
+@media(max-width:600px) {
+    header {
+        padding: 18px 4%;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    nav a {
+        margin-left: 9px;
+        font-size: 12px;
+    }
+
+    section {
+        padding: 65px 6%;
+    }
+
+    .about-box {
+        padding: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">KARAN EDITZ</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#services">Skills</a>
+        <a href="#portfolio">Work</a>
+        <a href="#about">About</a>
+    </nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+
+    <div class="tag">WELCOME TO MY CREATIVE WORLD</div>
+
+    <h1>HI, I'M <span>KARAN EDITZ</span></h1>
+
+    <p>
+        Creative Video Editor & Digital Creator.
+        Turning imagination into cinematic experiences.
+    </p>
+
+    <a href="#portfolio" class="btn">
+        Explore My Work →
+    </a>
+
+</section>
+
+<section id="services">
+
+    <h2 class="section-title">
+        MY <span>SKILLS</span>
+    </h2>
+
+    <p class="subtitle">
+        Creativity, imagination and passion.
+    </p>
+
+    <div class="services">
+
+        <div class="service-card">
+            <h3>Video Editing</h3>
+            <p>Cinematic edits and creative storytelling.</p>
+        </div>
+
+        <div class="service-card">
+            <h3>Motion Graphics</h3>
+            <p>Dynamic visuals and smooth animations.</p>
+        </div>
+
+        <div class="service-card">
+            <h3>Visual Effects</h3>
+            <p>Creative effects and dramatic visuals.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="portfolio">
+
+    <h2 class="section-title">
+        MY <span>PORTFOLIO</span>
+    </h2>
+
+    <p class="subtitle">
+        A collection of my creative projects.
+    </p>
+
+    <div class="projects">
+
+        <div class="project">
+            <h3>Cinematic Edits</h3>
+            <p>Movie-style video creations.</p>
+        </div>
+
+        <div class="project">
+            <h3>Superhero Edits</h3>
+            <p>Epic superhero visual stories.</p>
+        </div>
+
+        <div class="project">
+            <h3>Creative Projects</h3>
+            <p>Original ideas and digital artwork.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="about">
+
+    <h2 class="section-title">
+        ABOUT <span>ME</span>
+    </h2>
+
+    <div class="about-box">
+        Welcome to Karan Editz.
+
+        I am a creative digital enthusiast passionate
+        about video editing, cinematic visuals and
+        creative storytelling.
+
+        This is my official creative portfolio.
+        More exciting projects are coming soon!
+    </div>
+
+</section>
+
+<section id="contact">
+
+    <h2 class="section-title">
+        LET'S <span>CONNECT</span>
+    </h2>
+
+    <div class="contact-box">
+        <p>
+            Have a creative idea or collaboration
+            in mind? Stay connected with Karan Editz.
+        </p>
+        <a href="mailto:hello@example.com" class="btn">
+            Contact Me
+        </a>
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    © 2026 <span>KARAN EDITZ</span>.
+    All Rights Reserved.
+</footer>
+
+</body>
+</html>
+
