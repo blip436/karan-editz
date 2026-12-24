@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="93cNbRaxOcoUmjyDHpZ2DiaLNC7neqRv-ZsS7qi-w84">
+<meta name="description" content="Karan Editz - Creative video editing, cinematic visuals and digital artwork.">
+<meta name="theme-color" content="#080812">
+<title>Karan Editz | Creative Portfolio</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+background:#080812;color:white;
+font-family:Arial,sans-serif;
+}
+header{
+padding:20px 7%;display:flex;
+justify-content:space-between;align-items:center;
+background:#101020;position:sticky;top:0;z-index:10;
+border-bottom:1px solid #292943;
+}
+.logo{font-size:24px;font-weight:bold;color:#a78bfa}
+nav a{color:white;text-decoration:none;margin-left:18px;font-size:14px}
+.hero{
+min-height:85vh;display:flex;align-items:center;
+justify-content:center;text-align:center;padding:40px 20px;
+background:radial-gradient(circle at center,#29204b,#080812 70%);
+}
+.hero h1{font-size:clamp(40px,8vw,75px);margin-bottom:15px}
+.hero h1 span{color:#a78bfa}
+.hero p{color:#c3c3d6;font-size:17px;line-height:1.7}
+.btn{
+display:inline-block;margin-top:25px;padding:14px 28px;
+background:#8b5cf6;color:white;text-decoration:none;
+border-radius:30px;font-weight:bold;
+}
+section{padding:75px 7%}
+.heading{text-align:center;font-size:32px;margin-bottom:35px}
+.heading span{color:#a78bfa}
+.about{text-align:center;color:#c4c4d6;line-height:1.8;max-width:700px;margin:auto}
+.categories{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:22px;
+}
+.category{
+background:#141426;padding:35px 20px;text-align:center;
+border:1px solid #292943;border-radius:18px;
+transition:.3s;
+}
+.category:hover{transform:translateY(-7px);border-color:#a78bfa}
+.category .emoji{font-size:42px;margin-bottom:18px}
+.category h3{margin-bottom:12px}
+.category p{color:#aaaabc;line-height:1.6;font-size:14px}
+.category a{display:inline-block;color:#b69aff;margin-top:18px;text-decoration:none}
+.gallery-section{display:none;min-height:75vh}
+.gallery-section:target{display:block}
+.gallery-grid{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:18px;margin-top:25px;
+}
+.gallery-grid img,.gallery-grid video{
+width:100%;height:240px;object-fit:cover;
+border-radius:14px;background:#171729;
+}
+.back{
+display:inline-block;color:#b69aff;text-decoration:none;
+margin-bottom:25px;
+}
+.contact{text-align:center;background:#111121}
+.contact p{color:#c4c4d6;line-height:2}
+footer{
+text-align:center;padding:25px;color:#888;
+border-top:1px solid #292943;
+}
+@media(max-width:600px){
+header{padding:17px 5%}
+.logo{font-size:20px}
+nav a{margin-left:9px;font-size:12px}
+section{padding:55px 5%}
+}
+.profile-photo{
+width:155px;
+height:155px;
+object-fit:cover;
+border-radius:50%;
+border:4px solid #a78bfa;
+padding:5px;
+margin-bottom:25px;
+animation:dpGlow 3s linear infinite;
+}
+
+@keyframes dpGlow{
+0%{
+box-shadow:0 0 10px #8b5cf6;
+transform:rotate(0deg);
+}
+50%{
+box-shadow:0 0 35px #a78bfa;
+transform:rotate(180deg);
+}
+100%{
+box-shadow:0 0 10px #8b5cf6;
+transform:rotate(360deg);
+}
+}
+.profile-photo{
+width:155px;
+height:155px;
+object-fit:cover;
+border-radius:50%;
+border:4px solid #a78bfa;
+padding:5px;
+margin-bottom:25px;
+animation:dpGlow 3s linear infinite;
+}
+
+@keyframes dpGlow{
+0%{
+box-shadow:0 0 10px #8b5cf6;
+transform:rotate(0deg);
+}
+50%{
+box-shadow:0 0 35px #a78bfa;
+transform:rotate(180deg);
+}
+100%{
+box-shadow:0 0 10px #8b5cf6;
+transform:rotate(360deg);
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">KARAN EDITZ</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#projects">Projects</a>
+</nav>
+</header>
+
+<main id="home">
+<div class="hero">
+<div>
+<img src="images/dp.png"
+alt="Karan Editz DP"
+class="profile-photo">
+<h1>WELCOME TO <span>KARAN EDITZ</span></h1>
+<p>Creative Video Editing • Cinematic Visuals • Digital Art</p>
+<p>Turning imagination into extraordinary visuals.</p>
+<a href="#projects" class="btn">Explore My Work</a>
+</div>
+</div>
+</main>
+
+<section id="about">
+<h2 class="heading">ABOUT <span>ME</span></h2>
+<p class="about">
+Welcome to Karan Editz! A creative space dedicated to
+video editing, cinematic storytelling, photo editing and
+digital artwork. Every creation tells a story.
+</p>
+</section>
+
+<section id="projects">
+<h2 class="heading">MY <span>CREATIVE WORLD</span></h2>
+
+<div class="categories">
+
+<div class="category">
+<div class="emoji">🎬</div>
+<h3>Video Editing</h3>
+<p>Cinematic edits and creative storytelling.</p>
+<a href="#video-gallery">Explore Projects →</a>
+</div>
+
+<div class="category">
+<div class="emoji">📸</div>
+<h3>Photo Editing</h3>
+<p>Creative photography and stunning visuals.</p>
+<a href="#photo-gallery">Explore Projects →</a>
+</div>
+
+<div class="category">
+<div class="emoji">🎨</div>
+<h3>AI Art</h3>
+<p>Imagination transformed into digital artwork.</p>
+<a href="#ai-gallery">Explore Projects →</a>
+</div>
+
+<div class="category">
+<div class="emoji">✨</div>
+<h3>Other Creations</h3>
+<p>Experiments, designs and creative projects.</p>
+<a href="#other-gallery">Explore Projects →</a>
+</div>
+
+</div>
+</section>
+
+<section id="video-gallery" class="gallery-section">
+<a class="back" href="#projects">← Back to Categories</a>
+<h2 class="heading">VIDEO <span>EDITING</span></h2>
+<div class="gallery-grid">
+<video controls preload="metadata"></video>
+</div>
+</section>
+
+<section id="photo-gallery" class="gallery-section">
+<a class="back" href="#projects">← Back to Categories</a>
+<h2 class="heading">PHOTO <span>EDITING</span></h2>
+<div class="gallery-grid">
+<img src="images/photo1.jpg" alt="Photo editing project">
+<img src="images/photo2.jpg" alt="Photo editing project">
+</div>
+</section>
+
+<section id="ai-gallery" class="gallery-section">
+<a class="back" href="#projects">← Back to Categories</a>
+<h2 class="heading">AI <span>ART</span></h2>
+<div class="gallery-grid">
+<img src="images/ai1.jpg" alt="AI artwork">
+<img src="images/ai2.jpg" alt="AI artwork">
+</div>
+</section>
+
+<section id="other-gallery" class="gallery-section">
+<a class="back" href="#projects">← Back to Categories</a>
+<h2 class="heading">OTHER <span>CREATIONS</span></h2>
+<div class="gallery-grid">
+<img src="images/other1.jpg" alt="Creative project">
+<img src="images/other2.jpg" alt="Creative project">
+</div>
+</section>
+
+<section id="contact" class="contact">
+<h2 class="heading">GET IN <span>TOUCH</span></h2>
+<p>Have a creative project in mind?</p>
+<p>Let's create something amazing together!</p>
+<a href="mailto:YOUR_EMAIL@gmail.com" class="btn">Contact Me</a>
+</section>
+
+<footer>
+© 2026 Karan Editz. All Rights Reserved.
+</footer>
+
+</body>
+</html>
