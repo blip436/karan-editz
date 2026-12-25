@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 
+Sitemap: https://karan-editz.gamingkaran318.workers.dev/sitemap.xml
