@@ -131,6 +131,46 @@ box-shadow:0 0 10px #8b5cf6;
 transform:rotate(360deg);
 }
 }
+
+.gallery-grid img{
+  cursor: zoom-in;
+  transition: transform .25s ease;
+}
+.gallery-grid img:hover{
+  transform: scale(1.03);
+}
+
+
+.image-preview{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  background:rgba(0,0,0,.96);
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+.image-preview.active{
+  display:flex;
+}
+.image-preview img{
+  max-width:95%;
+  max-height:90vh;
+  object-fit:contain;
+  border-radius:12px;
+}
+.close-preview{
+  position:absolute;
+  top:18px;
+  right:25px;
+  background:none;
+  border:none;
+  color:white;
+  font-size:42px;
+  cursor:pointer;
+}
+
 </style>
 </head>
 
@@ -251,6 +291,12 @@ digital artwork. Every creation tells a story.
 </footer>
 
 
+
+<div id="image-preview" class="image-preview">
+  <button id="close-preview" class="close-preview">&times;</button>
+  <img id="preview-image" src="" alt="Full screen preview">
+</div>
+
 <script id="dynamic-gallery-loader">
 async function loadPublicGallery() {
   const galleries = {
@@ -319,6 +365,37 @@ async function loadPublicGallery() {
     console.error("Gallery error:", error);
   }
 }
+
+
+const preview = document.getElementById("image-preview");
+const previewImage = document.getElementById("preview-image");
+const closePreview = document.getElementById("close-preview");
+
+document.addEventListener("click", function(event) {
+  if (event.target.matches(".gallery-grid img")) {
+    previewImage.src = event.target.src;
+    preview.classList.add("active");
+  }
+});
+
+closePreview.addEventListener("click", function() {
+  preview.classList.remove("active");
+  previewImage.src = "";
+});
+
+preview.addEventListener("click", function(event) {
+  if (event.target === preview) {
+    preview.classList.remove("active");
+    previewImage.src = "";
+  }
+});
+
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") {
+    preview.classList.remove("active");
+    previewImage.src = "";
+  }
+});
 
 document.addEventListener("DOMContentLoaded", loadPublicGallery);
 </script>
