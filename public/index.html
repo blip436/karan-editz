@@ -208,7 +208,7 @@ digital artwork. Every creation tells a story.
 <a class="back" href="#projects">← Back to Categories</a>
 <h2 class="heading">VIDEO <span>EDITING</span></h2>
 <div class="gallery-grid">
-<video controls preload="metadata"></video>
+
 </div>
 </section>
 
@@ -216,8 +216,8 @@ digital artwork. Every creation tells a story.
 <a class="back" href="#projects">← Back to Categories</a>
 <h2 class="heading">PHOTO <span>EDITING</span></h2>
 <div class="gallery-grid">
-<img src="images/photo1.jpg" alt="Photo editing project">
-<img src="images/photo2.jpg" alt="Photo editing project">
+
+
 </div>
 </section>
 
@@ -225,8 +225,8 @@ digital artwork. Every creation tells a story.
 <a class="back" href="#projects">← Back to Categories</a>
 <h2 class="heading">AI <span>ART</span></h2>
 <div class="gallery-grid">
-<img src="images/ai1.jpg" alt="AI artwork">
-<img src="images/ai2.jpg" alt="AI artwork">
+
+
 </div>
 </section>
 
@@ -234,8 +234,8 @@ digital artwork. Every creation tells a story.
 <a class="back" href="#projects">← Back to Categories</a>
 <h2 class="heading">OTHER <span>CREATIONS</span></h2>
 <div class="gallery-grid">
-<img src="images/other1.jpg" alt="Creative project">
-<img src="images/other2.jpg" alt="Creative project">
+
+
 </div>
 </section>
 
@@ -249,6 +249,79 @@ digital artwork. Every creation tells a story.
 <footer>
 © 2026 Karan Editz. All Rights Reserved.
 </footer>
+
+
+<script id="dynamic-gallery-loader">
+async function loadPublicGallery() {
+  const galleries = {
+    "Video Editing": "video-gallery",
+    "Photo Editing": "photo-gallery",
+    "AI Art": "ai-gallery",
+    "Other Creations": "other-gallery"
+  };
+
+  try {
+    const response = await fetch("/api/gallery");
+    if (!response.ok) throw new Error("Gallery could not load");
+
+    const data = await response.json();
+    const projects = data.projects || [];
+
+    for (const [category, sectionId] of Object.entries(galleries)) {
+      const grid = document.querySelector(
+        "#" + sectionId + " .gallery-grid"
+      );
+
+      if (!grid) continue;
+      grid.replaceChildren();
+
+      const filtered = projects.filter(
+        project => project.category === category
+      );
+
+      if (filtered.length === 0) {
+        const message = document.createElement("p");
+        message.textContent = "No projects uploaded yet.";
+        message.style.color = "#aaaabc";
+        grid.appendChild(message);
+        continue;
+      }
+
+      for (const project of filtered) {
+        const item = document.createElement("div");
+        const media = document.createElement(
+          project.media_type === "video" ? "video" : "img"
+        );
+
+        media.src = project.media_url;
+
+        if (project.media_type === "video") {
+          media.controls = true;
+          media.preload = "metadata";
+          media.playsInline = true;
+        } else {
+          media.alt = project.title || "Karan Editz project";
+          media.loading = "lazy";
+        }
+
+        item.appendChild(media);
+
+        const caption = document.createElement("p");
+        caption.textContent = project.title || "Karan Editz";
+        caption.style.cssText =
+          "color:#c3c3d6;margin-top:8px;text-align:center";
+
+        item.appendChild(caption);
+        grid.appendChild(item);
+      }
+    }
+  } catch (error) {
+    console.error("Gallery error:", error);
+  }
+}
+
+document.addEventListener("DOMContentLoaded", loadPublicGallery);
+</script>
 
 </body>
 </html>
