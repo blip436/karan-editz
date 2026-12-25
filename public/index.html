@@ -129,6 +129,15 @@ box-shadow:0 0 18px #a78bfa,0 0 35px rgba(167,139,250,.8),0 0 50px rgba(139,92,2
   object-fit:contain;
   border-radius:12px;
 }
+
+#video-preview video{
+  width:95%;
+  max-width:1200px;
+  max-height:90vh;
+  object-fit:contain;
+  border-radius:12px;
+  background:#000;
+}
 .close-preview{
   position:absolute;
   top:18px;
@@ -309,6 +318,11 @@ digital artwork. Every creation tells a story.
   <img id="preview-image" src="" alt="Full screen preview">
 </div>
 
+<div id="video-preview" class="image-preview">
+  <button id="close-video-preview" class="close-preview">&times;</button>
+  <video id="preview-video" controls playsinline></video>
+</div>
+
 <script id="dynamic-gallery-loader">
 async function loadPublicGallery() {
   const galleries = {
@@ -383,6 +397,32 @@ const preview = document.getElementById("image-preview");
 const previewImage = document.getElementById("preview-image");
 const closePreview = document.getElementById("close-preview");
 
+const videoPreview = document.getElementById("video-preview");
+const previewVideo = document.getElementById("preview-video");
+const closeVideoPreview = document.getElementById("close-video-preview");
+
+function closeVideo() {
+  previewVideo.pause();
+  previewVideo.removeAttribute("src");
+  previewVideo.load();
+  videoPreview.classList.remove("active");
+}
+
+document.addEventListener("click", function(event) {
+  if (event.target.matches(".gallery-grid video")) {
+    previewVideo.src = event.target.src;
+    videoPreview.classList.add("active");
+  }
+});
+
+closeVideoPreview.addEventListener("click", closeVideo);
+
+videoPreview.addEventListener("click", function(event) {
+  if (event.target === videoPreview) {
+    closeVideo();
+  }
+});
+
 document.addEventListener("click", function(event) {
   if (event.target.matches(".gallery-grid img")) {
     previewImage.src = event.target.src;
@@ -406,6 +446,7 @@ document.addEventListener("keydown", function(event) {
   if (event.key === "Escape") {
     preview.classList.remove("active");
     previewImage.src = "";
+    closeVideo();
   }
 });
 
