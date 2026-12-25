@@ -171,7 +171,50 @@ transform:rotate(360deg);
   cursor:pointer;
 }
 
-</style>
+
+/* Premium Gallery Cards */
+.gallery-grid > div{
+  background:linear-gradient(145deg,#19192e,#10101d);
+  border:1px solid #292943;
+  border-radius:18px;
+  padding:10px;
+  overflow:hidden;
+  box-shadow:0 8px 25px rgba(0,0,0,.25);
+  transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;
+}
+.gallery-grid > div:hover{
+  transform:translateY(-8px);
+  border-color:#a78bfa;
+  box-shadow:0 14px 32px rgba(167,139,250,.2);
+}
+.gallery-grid > div img,
+.gallery-grid > div video{
+  width:100%;
+  height:240px;
+  object-fit:cover;
+  display:block;
+  border-radius:12px;
+  background:#171729;
+}
+.gallery-grid > div p{
+  color:#e0d9f5;
+  font-size:15px;
+  font-weight:600;
+  padding:12px 5px 5px;
+  margin:0;
+  text-align:center;
+}
+@media(max-width:600px){
+  .gallery-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+  }
+  .gallery-grid > div img,
+  .gallery-grid > div video{
+    height:170px;
+  }
+}
+\n</style>
 </head>
 
 <body>
