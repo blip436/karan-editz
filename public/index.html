@@ -47,6 +47,80 @@ section{padding:80px 7%}
 .contact{text-align:center;background:linear-gradient(135deg,#111,#080808);border-top:1px solid rgba(212,175,55,.2)}
 .contact p{color:#ccc;line-height:2}
 footer{text-align:center;padding:25px;color:#999;border-top:1px solid rgba(212,175,55,.2)}
+
+/* DOUBLE OPPOSITE ROTATING DP RINGS */
+
+/* FIXED DP CIRCLE AND KING CROWNS */
+.dp-stage{
+  position:relative;
+  width:220px;
+  height:220px;
+  margin:0 auto 18px;
+}
+
+.dp-ring-wrapper{
+  width:195px;
+  height:195px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:0 auto;
+}
+
+.dp-ring-wrapper .profile-photo{
+  margin-bottom:0;
+}
+
+.dp-ring{
+  position:absolute;
+  border-radius:50%;
+  pointer-events:none;
+}
+
+.dp-ring.outer{
+  inset:0;
+  background:conic-gradient(#00eaff,#7c3aed,#00eaff,#7c3aed,#00eaff);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));
+  mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));
+  filter:drop-shadow(0 0 5px #00eaff);
+  animation:goldRingSpin 5s linear infinite;
+}
+
+.dp-ring.inner{
+  inset:7px;
+  background:conic-gradient(#a855f7,#00eaff,#a855f7);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));
+  mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));
+  filter:drop-shadow(0 0 5px #a855f7);
+  animation:redRingSpin 3.5s linear infinite;
+}
+
+@keyframes goldRingSpin{
+  to{transform:rotate(360deg)}
+}
+
+@keyframes redRingSpin{
+  to{transform:rotate(-360deg)}
+}
+
+.hero-title-wrap{
+  position:relative;
+  display:inline-block;
+}
+
+.title-crown{
+  position:absolute;
+  width:68px;
+  height:56px;
+  top:-38px;
+  left:-25px;
+  object-fit:contain;
+  z-index:3;
+  transform:rotate(-18deg);
+  filter:drop-shadow(0 0 8px rgba(255,215,0,.8));
+}
+
 .profile-photo{width:175px;height:175px;object-fit:cover;border-radius:50%;border:4px solid var(--gold);padding:5px;margin-bottom:28px;animation:dpGlow 3s ease-in-out infinite}
 @keyframes dpGlow{0%,100%{box-shadow:0 0 12px #b8860b,0 0 25px rgba(255,215,0,.25)}50%{box-shadow:0 0 22px #ffd700,0 0 45px rgba(255,215,0,.6),0 0 65px rgba(184,134,11,.3)}}
 .image-preview{display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.96);justify-content:center;align-items:center;padding:20px}
@@ -55,10 +129,495 @@ footer{text-align:center;padding:25px;color:#999;border-top:1px solid rgba(212,1
 #video-preview video{width:95%;max-width:1200px;max-height:90vh;object-fit:contain;border-radius:12px;background:#000}
 .close-preview{position:absolute;top:18px;right:25px;background:none;border:none;color:white;font-size:42px;cursor:pointer}
 @media(max-width:600px){header{padding:16px 5%}.logo{font-size:19px}nav a{margin-left:10px;font-size:12px}section{padding:55px 5%}.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.gallery-grid>div img,.gallery-grid>div video{height:170px}}
-</style>
+
+
+/* SUBTLE RED TEXT GLOW */
+h1,h2,h3,b,strong,.logo,.gallery-grid>div p,.btn{
+  animation:redTextGlow 3.5s ease-in-out infinite alternate;
+}
+
+@keyframes redTextGlow{
+  from{
+    text-shadow:0 0 2px rgba(255,30,30,.15),
+                0 0 5px rgba(255,0,0,.08);
+  }
+  to{
+    text-shadow:0 0 4px rgba(255,40,40,.35),
+                0 0 10px rgba(255,0,0,.22),
+                0 0 16px rgba(180,0,0,.12);
+  }
+}
+
+
+/* SECOND LAYER: FIERY TEXT GLOW */
+h1,h2,h3,b,strong,.logo,.gallery-grid>div p{
+  animation:
+    redTextGlow 3.5s ease-in-out infinite alternate,
+    fieryTextGlow 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes fieryTextGlow{
+  0%{
+    filter:drop-shadow(0 0 2px rgba(255,60,20,.25))
+           drop-shadow(0 0 4px rgba(255,30,0,.15));
+  }
+  100%{
+    filter:drop-shadow(0 0 3px rgba(255,120,50,.8))
+           drop-shadow(0 0 8px rgba(255,35,0,.65))
+           drop-shadow(0 0 16px rgba(180,0,0,.4));
+  }
+}
+
+
+/* FOLLOW ME SOCIAL ICONS */
+.follow-section{
+  text-align:center;
+  padding:65px 7%;
+  background:linear-gradient(135deg,#0c0c0c,#17130a,#080808);
+  border-top:1px solid rgba(212,175,55,.25);
+}
+.follow-subtitle{color:#bbb;margin-top:-20px;margin-bottom:30px}
+.social-icons{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:22px;
+  flex-wrap:wrap;
+}
+.social-icon{
+  width:58px;
+  height:58px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid rgba(212,175,55,.55);
+  border-radius:17px;
+  color:#ffd700;
+  background:linear-gradient(145deg,#201b0d,#090909);
+  box-shadow:0 0 12px rgba(212,175,55,.12);
+  transition:transform .3s,box-shadow .3s,border-color .3s;
+}
+.social-icon svg{
+  width:29px;
+  height:29px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.social-icon:hover{
+  transform:translateY(-7px) scale(1.08);
+  border-color:#ffd700;
+  box-shadow:0 0 22px rgba(255,215,0,.45);
+}
+@media(max-width:600px){
+  .social-icons{gap:15px}
+  .social-icon{width:53px;height:53px}
+}
+\n
+/* FLOATING WHATSAPP BUTTON */
+#floating-whatsapp{
+  position:fixed;
+  right:20px;
+  bottom:22px;
+  width:58px;
+  height:58px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:50%;
+  background:#25D366;
+  color:#fff;
+  z-index:9999;
+  box-shadow:0 0 12px rgba(37,211,102,.55),
+             0 0 25px rgba(37,211,102,.25);
+  transition:transform .3s,box-shadow .3s;
+}
+#floating-whatsapp svg{
+  width:32px;
+  height:32px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+#floating-whatsapp:hover{
+  transform:scale(1.12);
+  box-shadow:0 0 20px rgba(37,211,102,.8);
+}
+@media(max-width:600px){
+  #floating-whatsapp{
+    width:54px;
+    height:54px;
+    right:15px;
+    bottom:18px;
+  }
+}
+
+
+/* FORCE FLOATING WHATSAPP ALWAYS VISIBLE */
+#floating-whatsapp{
+  position:fixed !important;
+  display:flex !important;
+  visibility:visible !important;
+  opacity:1 !important;
+  pointer-events:auto !important;
+  z-index:2147483647 !important;
+  right:16px !important;
+  bottom:calc(20px + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+
+/* KARAN EDITZ PREMIUM LOADING SCREEN */
+#ke-loading-screen{
+  position:fixed;
+  inset:0;
+  z-index:2147483646;
+  background:radial-gradient(circle at center,#211a08 0%,#090909 48%,#000 100%);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:18px;
+  opacity:1;
+  visibility:visible;
+  transition:opacity .8s ease,visibility .8s ease;
+}
+#ke-loading-screen.ke-loader-hide{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+.ke-loader-crown{
+  width:110px;
+  height:90px;
+  object-fit:contain;
+  filter:drop-shadow(0 0 12px rgba(255,215,0,.8));
+  animation:keCrownIntro 1.5s ease-in-out infinite alternate;
+}
+.ke-loader-title{
+  color:#ffd700;
+  font-family:Georgia,'Times New Roman',serif;
+  font-size:29px;
+  font-weight:900;
+  letter-spacing:4px;
+  white-space:nowrap;
+  text-shadow:0 0 8px rgba(255,215,0,.8),0 0 22px rgba(212,175,55,.5);
+  animation:none;
+  border:none;
+  width:auto;
+}
+.ke-loader-line{
+  width:190px;
+  height:4px;
+  overflow:hidden;
+  border-radius:10px;
+  background:rgba(255,215,0,.18);
+}
+.ke-loader-progress{
+  width:40%;
+  height:100%;
+  border-radius:10px;
+  background:linear-gradient(90deg,#9b7412,#fff0a0,#ffd700);
+  box-shadow:0 0 12px #ffd700;
+  animation:keLoadingMove 1.3s ease-in-out infinite;
+}
+.ke-loader-caption{
+  color:#aaa;
+  font-size:11px;
+  letter-spacing:3px;
+}
+
+@keyframes keTyping{
+  from{width:0}
+  to{width:11ch}
+}
+@keyframes keCursor{
+  50%{border-color:transparent}
+}
+
+@keyframes keCrownIntro{
+  from{transform:translateY(5px) scale(.95)}
+  to{transform:translateY(-5px) scale(1.05)}
+}
+@keyframes keLoadingMove{
+  from{transform:translateX(-110%)}
+  to{transform:translateX(260%)}
+}
+@media(max-width:600px){
+  .ke-loader-title{font-size:22px;letter-spacing:3px}
+}
+
+
+/* ROYAL GOLDEN PARTICLES EFFECT */
+.hero{
+  overflow:hidden;
+}
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  opacity:.55;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px,#ffd700 98%,transparent),
+    radial-gradient(2px 2px at 140px 80px,#d4af37 98%,transparent),
+    radial-gradient(3px 3px at 250px 160px,#fff0a0 98%,transparent),
+    radial-gradient(2px 2px at 320px 40px,#ffd700 98%,transparent),
+    radial-gradient(2px 2px at 80px 190px,#b8860b 98%,transparent);
+  background-size:360px 220px;
+  animation:goldParticlesMove 18s linear infinite;
+}
+.hero > *{
+  position:relative;
+  z-index:1;
+}
+@keyframes goldParticlesMove{
+  from{background-position:0 0}
+  to{background-position:180px 220px}
+}
+
+
+/* PREMIUM GOLDEN PROJECT CARD SHINE */
+.category{
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+}
+.category::before{
+  content:"";
+  position:absolute;
+  top:-50%;
+  left:-100%;
+  width:55%;
+  height:200%;
+  background:linear-gradient(90deg,transparent,rgba(255,215,0,.16),transparent);
+  transform:rotate(25deg);
+  transition:left .7s ease;
+  pointer-events:none;
+  z-index:-1;
+}
+.category:hover::before{
+  left:150%;
+}
+.category:hover{
+  border-color:#ffd700;
+  box-shadow:0 0 15px rgba(255,215,0,.3),
+             0 12px 35px rgba(212,175,55,.25);
+}
+
+
+/* ROYAL GOLDEN SCROLL PROGRESS BAR */
+#ke-scroll-progress{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:4px;
+  background:rgba(255,215,0,.12);
+  z-index:2147483645;
+  pointer-events:none;
+}
+#ke-scroll-progress-fill{
+  width:0%;
+  height:100%;
+  background:linear-gradient(90deg,#9b7412,#ffd700,#fff4ad);
+  box-shadow:0 0 10px #ffd700,0 0 20px rgba(255,215,0,.5);
+  transition:width .08s linear;
+}
+
+
+/* ROYAL GOLDEN BACK TO TOP BUTTON */
+#ke-back-to-top{
+  position:fixed;
+  right:18px;
+  bottom:90px;
+  width:48px;
+  height:48px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid #ffd700;
+  border-radius:50%;
+  background:linear-gradient(145deg,#30240a,#090909);
+  color:#ffd700;
+  font-size:25px;
+  cursor:pointer;
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(12px);
+  transition:opacity .3s,transform .3s,visibility .3s,box-shadow .3s;
+  z-index:2147483644;
+  box-shadow:0 0 12px rgba(255,215,0,.25);
+}
+#ke-back-to-top.ke-top-visible{
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0);
+}
+#ke-back-to-top:hover{
+  box-shadow:0 0 22px rgba(255,215,0,.65);
+  background:linear-gradient(145deg,#ffd700,#9b7412);
+  color:#080808;
+}
+
+
+/* ULTIMATE PACK 1: GOLDEN PARTICLE TRAIL */
+.ke-gold-particle{
+  position:fixed;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#ffd700;
+  box-shadow:0 0 7px #ffd700,0 0 15px rgba(255,180,0,.8);
+  pointer-events:none;
+  z-index:2147483643;
+  animation:keParticleFade 1s ease-out forwards;
+}
+@keyframes keParticleFade{
+  0%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(.1) translateY(-22px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .ke-gold-particle{display:none}
+}
+
+
+/* ULTIMATE PACK 2: 3D TILT CARDS */
+.category.ke-tilt-active{
+  transform:perspective(900px)
+    rotateX(var(--ke-tilt-x))
+    rotateY(var(--ke-tilt-y))
+    translateY(-6px);
+  transition:transform .08s ease-out;
+  will-change:transform;
+}
+.category{transform-style:preserve-3d;}
+
+
+/* ULTIMATE PACK 3: TEXT REVEAL */
+h1.ke-text-reveal,
+.heading.ke-text-reveal{
+  opacity:0;
+  transform:translateY(22px);
+  transition:opacity .8s ease,transform .8s ease;
+}
+h1.ke-text-reveal.ke-text-visible,
+.heading.ke-text-reveal.ke-text-visible{
+  opacity:1;
+  transform:translateY(0);
+}
+@media(prefers-reduced-motion:reduce){
+  h1.ke-text-reveal,
+  .heading.ke-text-reveal{
+    opacity:1;
+    transform:none;
+    transition:none;
+  }
+}
+
+
+/* ULTIMATE PACK 4: NEON BORDER PULSE */
+.category,
+.contact,
+.follow-section,
+.social-icon{
+  position:relative;
+}
+
+.social-icon::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border:2px solid rgba(255,215,0,.65);
+  border-radius:inherit;
+  pointer-events:none;
+  animation:keNeonBorderPulse 3s ease-in-out infinite alternate;
+}
+
+@keyframes keNeonBorderPulse{
+  0%{
+    border-color:rgba(255,215,0,1);
+    filter:drop-shadow(0 0 5px rgba(255,215,0,.8));
+  }
+  50%{
+    border-color:rgba(168,85,247,1);
+    filter:drop-shadow(0 0 12px rgba(168,85,247,.9));
+  }
+  100%{
+    border-color:rgba(0,234,255,1);
+    filter:drop-shadow(0 0 14px rgba(0,234,255,.9));
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .social-icon::after{
+    animation:none;
+  }
+}
+
+
+/* FIX: NEON PULSE ON FOUR PROJECT CARDS ONLY */
+.category{
+  position:relative;
+}
+.category::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border:2px solid #ffd700;
+  border-radius:inherit;
+  pointer-events:none;
+  z-index:5;
+  animation:keProjectNeon 2.5s ease-in-out infinite alternate;
+}
+@keyframes keProjectNeon{
+  0%{
+    border-color:#ffd700;
+    box-shadow:inset 0 0 5px rgba(255,215,0,.35),0 0 8px rgba(255,215,0,.5);
+  }
+  50%{
+    border-color:#a855f7;
+    box-shadow:inset 0 0 8px rgba(168,85,247,.4),0 0 15px rgba(168,85,247,.8);
+  }
+  100%{
+    border-color:#00eaff;
+    box-shadow:inset 0 0 8px rgba(0,234,255,.4),0 0 15px rgba(0,234,255,.8);
+  }
+}
+
+
+/* ULTIMATE PACK 5: SCROLL REVEAL */
+.ke-scroll-reveal{
+  opacity:0;
+  transform:translateY(35px);
+  transition:opacity .9s ease, transform .9s ease;
+}
+.ke-scroll-reveal.ke-scroll-visible{
+  opacity:1;
+  transform:translateY(0);
+}
+@media(prefers-reduced-motion:reduce){
+  .ke-scroll-reveal{
+    opacity:1;
+    transform:none;
+    transition:none;
+  }
+}
+\n</style>
 </head>
 
 <body>
+
+<div id="ke-loading-screen" aria-label="Loading Karan Editz">
+  <img class="ke-loader-crown" src="images/ke-king-crown.svg" alt="KE King Crown">
+  <div class="ke-loader-title">KARAN EDITZ</div>
+  <div class="ke-loader-line"><div class="ke-loader-progress"></div></div>
+  <div class="ke-loader-caption">WELCOME TO MY KINGDOM</div>
+</div>
+
 
 <header>
 <div class="logo">KARAN EDITZ</div>
@@ -72,10 +631,19 @@ footer{text-align:center;padding:25px;color:#999;border-top:1px solid rgba(212,1
 <main id="home">
 <div class="hero">
 <div>
+<div class="dp-stage">
+<div class="dp-ring-wrapper">
+<div class="dp-ring outer"></div>
+<div class="dp-ring inner"></div>
 <img src="images/dp.png"
 alt="Karan Editz DP"
 class="profile-photo">
+</div>
+</div>
+<div class="hero-title-wrap">
+<img src="images/ke-king-crown.svg" class="title-crown" alt="KE King Crown">
 <h1>WELCOME TO <span>KARAN EDITZ</span></h1>
+</div>
 <p>Creative Video Editing • Cinematic Visuals • Digital Art</p>
 <p>Turning imagination into extraordinary visuals.</p>
 <a href="#projects" class="btn">Explore My Work</a>
@@ -167,7 +735,30 @@ digital artwork. Every creation tells a story.
 <h2 class="heading">GET IN <span>TOUCH</span></h2>
 <p>Have a creative project in mind?</p>
 <p>Let's create something amazing together!</p>
-<a href="mailto:YOUR_EMAIL@gmail.com" class="btn">Contact Me</a>
+<a href="mailto:gamingkaran318@gmail.com" class="btn">Contact Me</a>
+</section>
+
+<section id="follow" class="follow-section">
+<h2 class="heading">FOLLOW <span>ME</span></h2>
+<p class="follow-subtitle">Connect with Karan Editz on social media</p>
+
+<div class="social-icons">
+<a href="https://www.instagram.com/itss_karanaaa_01?bqrl=dTB1ejdtZjhtOXlt" target="_blank" rel="noopener noreferrer" class="social-icon instagram" aria-label="Instagram">
+<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+</a>
+
+<a href="https://youtube.com/@unknownmadgaming?si=tilc7Rx336uXEnPk" target="_blank" rel="noopener noreferrer" class="social-icon youtube" aria-label="YouTube">
+<svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="5"/><path d="M10 9l5 3-5 3z"/></svg>
+</a>
+
+<a href="https://www.facebook.com/share/1Hsm8p3vj7/" target="_blank" rel="noopener noreferrer" class="social-icon facebook" aria-label="Facebook">
+<svg viewBox="0 0 24 24"><path d="M14 21v-8h3l.5-4H14V7c0-1.2.4-2 2-2h2V2.5c-.4-.1-1.5-.2-2.8-.2-2.8 0-4.7 1.7-4.7 4.9V9H7v4h3.5v8z"/></svg>
+</a>
+
+<a href="https://wa.me/916268989229" target="_blank" rel="noopener noreferrer" class="social-icon whatsapp" aria-label="WhatsApp">
+<svg viewBox="0 0 24 24"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1 1 20 11.5z"/><path d="M8 8.5c1 3 3 5 6 6l1.5-1.5-2.5-1.5-1 1c-1-.5-2-1.5-2.5-2.5l1-1L9 6z"/></svg>
+</a>
+</div>
 </section>
 
 <footer>
@@ -316,5 +907,206 @@ document.addEventListener("keydown", function(event) {
 document.addEventListener("DOMContentLoaded", loadPublicGallery);
 </script>
 
-</body>
+
+<a id="floating-whatsapp"
+   href="https://wa.me/916268989229"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Chat with Karan on WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1 1 20 11.5z"/>
+    <path d="M8 8.5c1 3 3 5 6 6l1.5-1.5-2.5-1.5-1 1c-1-.5-2-1.5-2.5-2.5l1-1L9 6z"/>
+  </svg>
+</a>
+
+
+<script>
+(function(){
+  const loader = document.getElementById("ke-loading-screen");
+  if(!loader) return;
+
+  function hideLoader(){
+    setTimeout(function(){
+      loader.classList.add("ke-loader-hide");
+      setTimeout(function(){ loader.remove(); }, 900);
+    }, 900);
+  }
+
+  if(document.readyState === "complete"){
+    hideLoader();
+  }else{
+    window.addEventListener("load", hideLoader, {once:true});
+  }
+})();
+</script>
+
+
+<div id="ke-scroll-progress">
+  <div id="ke-scroll-progress-fill"></div>
+</div>
+
+
+<script>
+(function(){
+  const fill = document.getElementById("ke-scroll-progress-fill");
+  if(!fill) return;
+
+  function updateProgress(){
+    const doc = document.documentElement;
+    const maxScroll = doc.scrollHeight - doc.clientHeight;
+    const progress = maxScroll > 0 ? (doc.scrollTop / maxScroll) * 100 : 0;
+    fill.style.width = progress + "%";
+  }
+
+  window.addEventListener("scroll", updateProgress, {passive:true});
+  window.addEventListener("resize", updateProgress);
+  updateProgress();
+})();
+</script>
+
+
+<button id="ke-back-to-top" type="button" aria-label="Back to top">↑</button>
+
+
+<script>
+(function(){
+  const button = document.getElementById("ke-back-to-top");
+  if(!button) return;
+
+  function updateButton(){
+    button.classList.toggle("ke-top-visible", window.scrollY > 300);
+  }
+
+  window.addEventListener("scroll", updateButton, {passive:true});
+  button.addEventListener("click", function(){
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+  updateButton();
+})();
+</script>
+
+
+<script>
+(function(){
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  let lastTime = 0;
+  let active = 0;
+
+  document.addEventListener("pointermove", function(e){
+    const now = Date.now();
+    const delay = e.pointerType === "touch" ? 100 : 60;
+
+    if(now - lastTime < delay || active >= 165) return;
+    lastTime = now;
+
+    for(let i = 0; i < 55; i++){
+      if(active >= 165) break;
+
+      const particle = document.createElement("span");
+      particle.className = "ke-gold-particle";
+      particle.style.left = (e.clientX + (Math.random() - 0.5) * 140) + "px";
+      particle.style.top = (e.clientY + (Math.random() - 0.5) * 140) + "px";
+
+      document.body.appendChild(particle);
+      active++;
+
+      particle.addEventListener("animationend", function(){
+        particle.remove();
+        active--;
+      }, {once:true});
+    }
+  }, {passive:true});
+})();
+</script>
+
+
+<script>
+(function(){
+  // Mouse aur touch dono devices par 3D tilt enable
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  document.querySelectorAll(".category").forEach(function(card){
+    card.addEventListener("pointermove", function(e){
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width;
+      const y = (e.clientY - rect.top) / rect.height;
+
+      card.style.setProperty("--ke-tilt-x", ((0.5 - y) * 12) + "deg");
+      card.style.setProperty("--ke-tilt-y", ((x - 0.5) * 12) + "deg");
+      card.classList.add("ke-tilt-active");
+    });
+
+    card.addEventListener("pointerleave", function(){
+      card.classList.remove("ke-tilt-active");
+      card.style.removeProperty("--ke-tilt-x");
+      card.style.removeProperty("--ke-tilt-y");
+    });
+  });
+})();
+</script>
+
+
+<script>
+(function(){
+  const headings = document.querySelectorAll("h1, .heading");
+  if(!headings.length) return;
+
+  if(!("IntersectionObserver" in window) ||
+     window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    return;
+  }
+
+  headings.forEach(function(el){
+    el.classList.add("ke-text-reveal");
+  });
+
+  const observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add("ke-text-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.15});
+
+  headings.forEach(function(el){
+    observer.observe(el);
+  });
+})();
+</script>
+
+
+<script>
+(function(){
+  const elements = document.querySelectorAll(
+    "#about, #projects, #contact, #follow, .category"
+  );
+
+  if(!elements.length) return;
+
+  if(!("IntersectionObserver" in window) ||
+     window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    return;
+  }
+
+  elements.forEach(function(el){
+    el.classList.add("ke-scroll-reveal");
+  });
+
+  const observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add("ke-scroll-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.12});
+
+  elements.forEach(function(el){
+    observer.observe(el);
+  });
+})();
+</script>
+\n</body>
 </html>
